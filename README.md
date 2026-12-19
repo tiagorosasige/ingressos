@@ -69,9 +69,10 @@ git update-index --skip-worktree App/appsettings.json
 
 ## Testes
 
-Não precisam de banco de dados:
+Não precisam de banco de dados. Compile o aplicativo primeiro, porque os testes usam um arquivo gerado nessa etapa:
 
 ```powershell
+dotnet build App
 dotnet run --project Testes
 ```
 
