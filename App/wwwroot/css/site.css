@@ -16,3 +16,99 @@ html {
 body {
   margin-bottom: 60px;
 }
+
+/* Identidade de bilheteria: papel, vinho e mostarda, sem degradê.
+   Os seletores são mais específicos para vencer o Bootstrap e o style.css,
+   que carregam depois deste arquivo. */
+@font-face {
+  font-family: Inter;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../front/fontes/Inter-400.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: Inter;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../front/fontes/Inter-600.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: Inter;
+  font-weight: 800;
+  font-display: swap;
+  src: url('../front/fontes/Inter-800.ttf') format('truetype');
+}
+
+html body {
+  background: #f4ecdd;
+  color: #2b1d1a;
+  font-family: Inter, sans-serif;
+}
+
+header.topo {
+  background: #f4ecdd !important;
+  border-bottom: 1px dashed #cdb98f;
+  margin-bottom: 1.5rem;
+}
+
+body .btn-vinho {
+  background: #6e1e32;
+  border-color: #6e1e32;
+  color: #fffaf0;
+  font-weight: 600;
+}
+
+body .btn-vinho:hover,
+body .btn-vinho:focus {
+  background: #561627;
+  border-color: #561627;
+  color: #fffaf0;
+}
+
+body .btn-vinho:focus-visible {
+  outline: 3px solid #d69a1e;
+  outline-offset: 2px;
+}
+
+body .sidebar {
+  background: #3d101c;
+}
+
+body .sidebar .logo,
+body .sidebar ul.menu-elements {
+  border-color: #d69a1e;
+}
+
+body .sidebar .dismiss {
+  background: #6e1e32;
+}
+
+body .sidebar ul li a:hover,
+body .sidebar ul li a:focus {
+  background: #6e1e32;
+  color: #f2c14e;
+}
+
+body .content > .container-fluid {
+  padding-left: clamp(1rem, 3vw, 3rem);
+  padding-right: clamp(1rem, 3vw, 3rem);
+}
+
+/* Na impressão saem só os ingressos. */
+@media print {
+  header.topo,
+  body .sidebar,
+  .nao-imprime {
+    display: none !important;
+  }
+
+  html body {
+    background: #fff;
+    margin: 0;
+    min-width: 0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

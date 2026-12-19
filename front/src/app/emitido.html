@@ -1,0 +1,36 @@
+<svg viewBox="-4 -4 356 592" role="img" [attr.aria-label]="descricao()">
+  <path class="papel" [attr.d]="corpo" />
+  <g text-anchor="middle">
+    <text class="nome">
+      @for (linha of nome(); track $index) {
+        <tspan x="170" [attr.y]="42 + $index * 30">{{ linha }}</tspan>
+      }
+    </text>
+    <text x="170" y="100">{{ quando() }}</text>
+    <text x="170" y="124">{{ evento().local }}</text>
+  </g>
+
+  <g transform="translate(38 140)">
+    <rect class="fundo-qr" [attr.width]="ladoDoQr" [attr.height]="ladoDoQr" />
+    <path
+      class="modulos"
+      shape-rendering="crispEdges"
+      [attr.transform]="'translate(' + margemDoQr + ' ' + margemDoQr + ')'"
+      [attr.d]="qr()"
+    />
+  </g>
+  <text class="codigo" x="170" y="424" text-anchor="middle">{{ ingresso().codigo }}</text>
+
+  <g class="canhoto" [style.animation-delay.ms]="300 + ordem() * 150">
+    <path class="papel" [attr.d]="canhoto" />
+    <g text-anchor="middle">
+      <text class="rotulo" x="70" y="474">FILEIRA</text>
+      <text class="grande" x="70" y="516">{{ ingresso().fileira }}</text>
+      <text class="rotulo" x="170" y="474">LUGAR</text>
+      <text class="grande" x="170" y="516">{{ ingresso().numero }}</text>
+      <text class="rotulo" x="270" y="474">VALOR</text>
+      <text class="preco" x="270" y="510">{{ preco() }}</text>
+      <text x="170" y="546">{{ comprador() }}</text>
+    </g>
+  </g>
+</svg>

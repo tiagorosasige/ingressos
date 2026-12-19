@@ -1,0 +1,46 @@
+:host {
+  display: block;
+}
+
+h1 {
+  margin: 0 0 1.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 4px solid #d69a1e;
+  color: #6e1e32;
+  font-weight: 800;
+}
+
+ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem 1.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  display: block;
+  text-decoration: none;
+}
+
+a.novo {
+  display: inline-block;
+}
+
+a:focus-visible {
+  outline: 3px solid #6e1e32;
+  outline-offset: 4px;
+}
+
+@media (min-width: 760px) {
+  ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

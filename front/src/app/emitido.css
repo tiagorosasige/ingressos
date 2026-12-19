@@ -1,0 +1,86 @@
+:host {
+  display: block;
+  break-inside: avoid;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.papel {
+  fill: #fffaf0;
+  stroke: #cdb98f;
+  stroke-width: 1.5;
+}
+
+/* Preto no branco: é o contraste que o leitor precisa. */
+.fundo-qr {
+  fill: #fff;
+}
+
+.modulos {
+  fill: #000;
+}
+
+text {
+  fill: #2b1d1a;
+  font-family: Inter, sans-serif;
+  font-size: 17px;
+}
+
+.nome {
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.rotulo {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.codigo {
+  font-weight: 800;
+}
+
+.grande {
+  fill: #6e1e32;
+  font-size: 40px;
+  font-weight: 800;
+}
+
+.preco {
+  font-weight: 800;
+}
+
+.canhoto {
+  transform-origin: 0 440px;
+  animation: destacar 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+
+@keyframes destacar {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translate(3px, 14px) rotate(2.5deg);
+  }
+}
+
+/* Sem animação: o canhoto já aparece destacado. */
+@media (prefers-reduced-motion: reduce) {
+  .canhoto {
+    animation: none;
+    transform: translate(3px, 14px) rotate(2.5deg);
+  }
+}
+
+/* No papel sai inteiro, para recortar no picote. */
+@media print {
+  .canhoto {
+    animation: none;
+    transform: none;
+  }
+}

@@ -1,0 +1,194 @@
+:host {
+  display: block;
+}
+
+.voltar {
+  margin-bottom: 1rem;
+}
+
+h2 {
+  color: #6e1e32;
+  font-weight: 800;
+}
+
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.legenda li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.legenda svg {
+  width: 24px;
+  height: 24px;
+}
+
+.rolagem {
+  overflow-x: auto;
+}
+
+.planta {
+  display: block;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.palco {
+  fill: #6e1e32;
+  stroke: #d69a1e;
+  stroke-width: 4;
+}
+
+text {
+  fill: #2b1d1a;
+  font-family: Inter, sans-serif;
+  text-anchor: middle;
+}
+
+.nome-palco {
+  fill: #fffaf0;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 6px;
+}
+
+.letra {
+  fill: #6e1e32;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.livre {
+  fill: #fffaf0;
+  stroke: #6e1e32;
+  stroke-width: 2;
+}
+
+.vendido {
+  fill: #cfc3ac;
+  stroke: #8d8070;
+}
+
+.xis {
+  stroke: #5d5348;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.escolhido {
+  fill: #d69a1e;
+  stroke: #2b1d1a;
+  stroke-width: 2;
+}
+
+.numero {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.numero.claro {
+  font-weight: 800;
+}
+
+.poltrona {
+  cursor: pointer;
+  outline: none;
+}
+
+.poltrona[aria-disabled='true'] {
+  cursor: not-allowed;
+}
+
+.poltrona:focus-visible > :first-child {
+  stroke: #2b1d1a;
+  stroke-width: 5;
+}
+
+.dica {
+  pointer-events: none;
+}
+
+.dica rect {
+  fill: #2b1d1a;
+}
+
+.dica text {
+  fill: #fffaf0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dica .detalhe {
+  fill: #f2c14e;
+}
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem 1rem;
+}
+
+label {
+  flex: 0 1 20rem;
+  margin: 0;
+  font-weight: 600;
+}
+
+.aviso {
+  color: #6e1e32;
+  font-weight: 800;
+}
+
+.emitidos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 360px));
+  gap: 2rem;
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Dois ingressos por folha A4, lado a lado. */
+@media print {
+  .emitidos {
+    display: block;
+    margin: 0;
+  }
+
+  .emitidos li {
+    display: inline-block;
+    width: 48%;
+    margin: 0 1% 8mm 0;
+    vertical-align: top;
+    break-inside: avoid;
+  }
+}
+
+.resumo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 2px dashed #cdb98f;
+}
+
+p a {
+  color: #6e1e32;
+  text-decoration: underline;
+}

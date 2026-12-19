@@ -10,6 +10,13 @@ builder.Services.AddSingleton<DBAccess>();
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
+// Ingressos: com DADOS_DE_EXEMPLO=1 em desenvolvimento, tudo fica na memória e o banco não é aberto.
+if (builder.Environment.IsDevelopment() && builder.Configuration["DADOS_DE_EXEMPLO"] == "1")
+    builder.Services.AddSingleton<App.Models.IArmazem, App.Models.ArmazemEmMemoria>();
+else
+    builder.Services.AddSingleton<App.Models.IArmazem, App.Models.ArmazemNoErp>();
+builder.Services.AddSingleton<App.Models.Bilheteria>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

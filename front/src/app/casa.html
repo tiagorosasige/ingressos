@@ -1,0 +1,47 @@
+@if (falhou()) {
+  <p role="alert">Sem atualizar o mapa. Tentando de novo…</p>
+}
+
+@if (casa(); as c) {
+  <dl>
+    <div>
+      <dt>Já entraram</dt>
+      <dd>{{ c.entraram }}</dd>
+    </div>
+    <div>
+      <dt>Faltam</dt>
+      <dd>{{ c.faltam }}</dd>
+    </div>
+  </dl>
+
+  <svg
+    class="planta"
+    role="img"
+    [attr.aria-label]="'Mapa do evento: ' + c.entraram + ' já entraram, faltam ' + c.faltam"
+    [attr.viewBox]="
+      c.planta.esquerda + ' ' + c.planta.topo + ' ' + c.planta.largura + ' ' + c.planta.altura
+    "
+  >
+    <path class="palco" [attr.d]="c.planta.palco" />
+    @for (l of c.lugares; track l.chave) {
+      <g [attr.class]="l.estado" [attr.transform]="'translate(' + l.x + ' ' + l.y + ')'">
+        @if (l.estado === 'dentro') {
+          <circle class="brilho" r="14" />
+          <circle class="luz" r="11" />
+        } @else if (l.estado === 'falta') {
+          <circle r="8" />
+        } @else {
+          <circle r="4" />
+        }
+      </g>
+    }
+  </svg>
+
+  <ul>
+    <li><i class="ja"></i> Entrou</li>
+    <li><i class="ainda"></i> Falta entrar</li>
+    <li><i class="livre"></i> Não vendido</li>
+  </ul>
+} @else if (!falhou()) {
+  <p>Carregando a casa…</p>
+}

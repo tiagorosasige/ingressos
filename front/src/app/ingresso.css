@@ -1,0 +1,87 @@
+:host {
+  display: block;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 3px 0 rgb(43 29 26 / 12%));
+}
+
+.papel {
+  fill: #fffaf0;
+  stroke: #cdb98f;
+  stroke-width: 1.5;
+}
+
+.papel.cheio {
+  fill: #e2ac3b;
+  stroke: #b98518;
+}
+
+.mostarda {
+  fill: #d69a1e;
+}
+
+.trilho {
+  fill: #eadfc6;
+}
+
+text {
+  fill: #2b1d1a;
+  font-family: Inter, sans-serif;
+  font-size: 17px;
+}
+
+.categoria {
+  fill: #6e1e32;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+
+.nome {
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.quando {
+  font-weight: 600;
+}
+
+.rotulo {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.total {
+  fill: #6e1e32;
+  font-size: 40px;
+  font-weight: 800;
+}
+
+.esgotado {
+  fill: #6e1e32;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+/* O canhoto se solta pelo picote */
+.canhoto {
+  transform-origin: 340px 240px;
+  transition: transform 0.2s ease-out;
+}
+
+svg:hover .canhoto,
+:host-context(a:focus-visible) .canhoto {
+  transform: translateX(6px) rotate(3deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .canhoto {
+    transition: none;
+  }
+}

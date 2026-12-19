@@ -1,0 +1,74 @@
+<h1>Entrada</h1>
+
+<div class="visor" [hidden]="modo() !== 'camera'">
+  <video #video muted playsinline aria-label="Imagem da câmera"></video>
+</div>
+
+@if (modo() === 'abrindo') {
+  <p>Abrindo a câmera…</p>
+} @else if (modo() === 'camera') {
+  <p role="status">{{ conferindo() ? 'Conferindo…' : 'Aponte a câmera para o QR Code.' }}</p>
+} @else {
+  <p role="status">{{ motivo() }} Digite o código do ingresso.</p>
+  <form (submit)="enviar($event)">
+    <label for="codigo">Código</label>
+    <input
+      id="codigo"
+      class="form-control"
+      autocomplete="off"
+      autocapitalize="characters"
+      spellcheck="false"
+      placeholder="XXXXX-XXXXX-XXXXX-XXXXX"
+      [value]="codigo()"
+      (input)="codigo.set($any($event.target).value)"
+    />
+    <button type="submit" class="btn btn-vinho" [disabled]="!codigo().trim() || conferindo()">
+      {{ conferindo() ? 'Conferindo…' : 'Conferir' }}
+    </button>
+  </form>
+}
+
+@if (eventoId(); as id) {
+  <label class="evento-da-casa">
+    Casa do evento
+    <select class="form-control" (change)="eventoId.set($any($event.target).value)">
+      @for (e of eventos(); track e.id) {
+        <option [value]="e.id" [selected]="e.id === id">{{ e.nome }}</option>
+      }
+    </select>
+  </label>
+  <app-casa [eventoId]="id" [pausada]="!!resposta()" />
+}
+
+@if (resposta(); as r) {
+  <div class="resposta" [class]="r.situacao" role="alertdialog" aria-modal="true" aria-labelledby="titulo">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      @switch (r.situacao) {
+        @case ('liberado') {
+          <circle cx="50" cy="50" r="46" />
+          <path d="M26 52 43 69 75 34" />
+        }
+        @case ('repetido') {
+          <path d="M50 6 96 90H4Z" />
+          <path d="M50 36V62M50 76v1" />
+        }
+        @case ('desconhecido') {
+          <path d="M30 4H70L96 30V70L70 96H30L4 70V30Z" />
+          <path d="M32 32 68 68M68 32 32 68" />
+        }
+        @default {
+          <circle cx="50" cy="50" r="46" />
+          <path d="M36 38q0-14 14-14t14 14q0 8-9 13-5 3-5 12M50 77v1" />
+        }
+      }
+    </svg>
+    <h2 id="titulo">{{ titulo() }}</h2>
+    @if (r.evento) {
+      <p class="evento">{{ r.evento }}</p>
+      <p>Fileira {{ r.fileira }}, lugar {{ r.numero }}<br />{{ r.comprador }}</p>
+    } @else if (r.situacao === 'falha') {
+      <p>Verifique a conexão e tente de novo.</p>
+    }
+    <button #botao type="button" (click)="proximo()">Próximo</button>
+  </div>
+}

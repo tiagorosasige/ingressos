@@ -1,0 +1,110 @@
+/* A sala escura, para as luzes aparecerem. */
+:host {
+  display: block;
+  margin-top: 0.75rem;
+  padding: 1rem;
+  border-radius: 12px;
+  background: #2b1d1a;
+  color: #fffaf0;
+}
+
+dl {
+  display: flex;
+  justify-content: space-around;
+  margin: 0 0 0.5rem;
+  text-align: center;
+}
+
+dt {
+  font-weight: 600;
+}
+
+dd {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.planta {
+  display: block;
+  width: 100%;
+}
+
+.palco {
+  fill: #6e1e32;
+}
+
+.vazio circle {
+  fill: #6b5a52;
+}
+
+.falta circle {
+  fill: none;
+  stroke: #cdb98f;
+  stroke-width: 3;
+}
+
+.luz {
+  fill: #ffd34d;
+}
+
+.brilho {
+  fill: none;
+  stroke: #ffd34d;
+  stroke-width: 3;
+  opacity: 0.45;
+}
+
+.dentro {
+  animation: acender 0.9s ease-out;
+}
+
+@keyframes acender {
+  0%,
+  40% {
+    filter: brightness(2.2) drop-shadow(0 0 14px #ffd34d);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dentro {
+    animation: none;
+  }
+}
+
+ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+i {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+}
+
+.ja {
+  background: #ffd34d;
+}
+
+.ainda {
+  border: 2px solid #cdb98f;
+}
+
+.livre {
+  width: 0.4rem;
+  height: 0.4rem;
+  background: #6b5a52;
+}
+
+p {
+  margin: 0 0 0.5rem;
+  text-align: center;
+}

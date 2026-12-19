@@ -1,0 +1,108 @@
+:host {
+  display: block;
+}
+
+h1 {
+  color: #6e1e32;
+  font-weight: 800;
+}
+
+.colunas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+}
+
+@media (min-width: 992px) {
+  .colunas {
+    grid-template-columns: 24rem minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+form,
+fieldset {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  align-items: end;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+fieldset {
+  grid-column: 1 / -1;
+  padding: 0;
+  border: 0;
+}
+
+label {
+  margin: 0;
+  font-weight: 600;
+}
+
+p {
+  margin: 0 0 0.5rem;
+}
+
+.inteiro {
+  grid-column: 1 / -1;
+}
+
+.erro {
+  color: #a11d1d;
+  font-weight: 800;
+}
+
+.rolagem {
+  overflow-x: auto;
+}
+
+.planta {
+  display: block;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.palco {
+  fill: #6e1e32;
+  stroke: #d69a1e;
+  stroke-width: 4;
+}
+
+text {
+  fill: #6e1e32;
+  font-family: Inter, sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  text-anchor: middle;
+}
+
+.nome-palco {
+  fill: #fffaf0;
+  font-size: 18px;
+  letter-spacing: 6px;
+}
+
+.livre {
+  fill: #fffaf0;
+  stroke: #6e1e32;
+  stroke-width: 2;
+}
+
+.vendido {
+  fill: #cfc3ac;
+  stroke: #8d8070;
+}
+
+.vendido.preso {
+  fill: #e9a3a3;
+  stroke: #a11d1d;
+  stroke-width: 4;
+}
+
+.xis {
+  stroke: #5d5348;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}

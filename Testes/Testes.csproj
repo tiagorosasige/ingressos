@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Sem pacotes e sem banco: as regras da bilheteria rodam sobre o armazém em memória. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net6.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <!-- Os próprios fontes do App. Referenciar o projeto web copiaria o appsettings.json para cá. -->
+  <ItemGroup>
+    <Compile Include="..\App\Models\Bilheteria.cs;..\App\Models\ArmazemEmMemoria.cs;..\App\Models\IArmazem.cs" />
+    <Compile Include="..\App\Models\IngressoEvento.cs;..\App\Models\Evento.cs;..\App\Models\Venda.cs" />
+    <Compile Include="..\App\Models\Exemplos.cs;..\App\Models\MapaDeExemplo.cs;..\App\Models\Brasilia.cs" />
+    <Compile Include="..\App\VendaERP.Core\Mongo\Entity.cs;..\App\VendaERP.Core\Mongo\IEntity.cs" />
+  </ItemGroup>
+
+  <!-- Só os atributos das entidades. A DLL sai do build do App; nada é baixado. -->
+  <ItemGroup>
+    <Reference Include="MongoDB.Bson">
+      <HintPath>..\App\bin\$(Configuration)\net6.0\MongoDB.Bson.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+</Project>

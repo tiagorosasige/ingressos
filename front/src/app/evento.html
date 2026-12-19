@@ -1,0 +1,158 @@
+<h1>{{ id() ? 'Editar evento' : 'Novo evento' }}</h1>
+
+<div class="colunas">
+  <form (submit)="salvar($event)">
+    <label class="inteiro">
+      Evento
+      <select class="form-control" (change)="escolher($any($event.target).value || null)">
+        <option value="" [selected]="!id()">Novo evento</option>
+        @for (e of eventos(); track e.id) {
+          <option [value]="e.id" [selected]="e.id === id()">{{ e.nome }}</option>
+        }
+      </select>
+    </label>
+
+    <fieldset [disabled]="carregando() || salvando()">
+      <label class="inteiro">
+        Nome
+        <input
+          class="form-control"
+          maxlength="36"
+          [value]="campos().nome"
+          (input)="digitar('nome', $event)"
+        />
+      </label>
+      <label>
+        Data
+        <input
+          class="form-control"
+          type="date"
+          [value]="campos().data"
+          (input)="digitar('data', $event)"
+        />
+      </label>
+      <label>
+        Hora
+        <input
+          class="form-control"
+          type="time"
+          [value]="campos().hora"
+          (input)="digitar('hora', $event)"
+        />
+      </label>
+      <label class="inteiro">
+        Local
+        <input
+          class="form-control"
+          maxlength="30"
+          [value]="campos().local"
+          (input)="digitar('local', $event)"
+        />
+      </label>
+      <label>
+        Fileiras (até 26)
+        <input
+          class="form-control"
+          type="number"
+          inputmode="numeric"
+          min="1"
+          max="26"
+          [value]="campos().fileiras"
+          (input)="digitar('fileiras', $event)"
+        />
+      </label>
+      <label>
+        Lugares em cada (até 60)
+        <input
+          class="form-control"
+          type="number"
+          inputmode="numeric"
+          min="1"
+          max="60"
+          [value]="campos().porFileira"
+          (input)="digitar('porFileira', $event)"
+        />
+      </label>
+      <label class="inteiro">
+        Preço (R$)
+        <input
+          class="form-control"
+          type="number"
+          inputmode="decimal"
+          min="0"
+          step="0.01"
+          [value]="campos().preco"
+          (input)="digitar('preco', $event)"
+        />
+      </label>
+    </fieldset>
+
+    @if (minimo(); as m) {
+      <p class="inteiro">
+        Já há lugares vendidos: o mapa precisa de pelo menos {{ m.fileiras }} fileiras com
+        {{ m.porFileira }} lugares. Quem já comprou mantém o preço pago.
+      </p>
+    }
+    @if (aviso()) {
+      <p class="inteiro erro" role="alert">{{ aviso() }}</p>
+    }
+    @if (salvo()) {
+      <p class="inteiro" role="status">Evento salvo. <a href="/#evento-{{ id() }}">Vender ingressos</a></p>
+    }
+
+    <button type="submit" class="btn btn-vinho inteiro" [disabled]="!completo() || salvando()">
+      {{ salvando() ? 'Salvando…' : id() ? 'Salvar alterações' : 'Criar evento' }}
+    </button>
+  </form>
+
+  <section aria-label="Prévia do mapa">
+    @if (planta(); as p) {
+      @if (p.presos.size) {
+        <p class="erro" role="alert">
+          {{ p.presos.size }} {{ p.presos.size === 1 ? 'lugar vendido ficaria' : 'lugares vendidos ficariam' }}
+          de fora (em vermelho). Aumente as fileiras ou os lugares.
+        </p>
+      } @else {
+        <p aria-live="polite">{{ resumo() }}</p>
+      }
+      <div class="rolagem">
+        <svg
+          class="planta"
+          role="img"
+          aria-label="Prévia do mapa de lugares"
+          [attr.viewBox]="p.esquerda + ' ' + p.topo + ' ' + p.largura + ' ' + p.altura"
+          [style.min-width.px]="p.largura * 0.4"
+          [style.max-width.px]="p.largura * 1.3"
+        >
+          <path class="palco" [attr.d]="p.palco" />
+          <text class="nome-palco" x="0" [attr.y]="p.topo + 36">PALCO</text>
+          @for (linha of p.linhas; track linha.letra) {
+            @for (ponta of linha.pontas; track $index) {
+              <text class="letra" [attr.x]="ponta.x" [attr.y]="ponta.y + 5">{{ linha.letra }}</text>
+            }
+            @for (l of linha.poltronas; track l.chave) {
+              <g [attr.transform]="'translate(' + l.x + ' ' + l.y + ')'">
+                @if (l.vendido) {
+                  <rect
+                    class="vendido"
+                    [class.preso]="p.presos.has(l.chave)"
+                    x="-11"
+                    y="-11"
+                    width="22"
+                    height="22"
+                    rx="2"
+                  />
+                  <path class="xis" d="M-5-5 5 5M5-5-5 5" />
+                } @else {
+                  <circle class="livre" r="12" />
+                }
+              </g>
+            }
+          }
+        </svg>
+      </div>
+    } @else {
+      <p>Informe as fileiras e os lugares por fileira para ver o mapa.</p>
+    }
+  </section>
+</div>

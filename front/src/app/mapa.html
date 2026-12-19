@@ -1,0 +1,149 @@
+<div class="nao-imprime">
+  <a class="voltar btn btn-vinho" href="#">Voltar aos eventos</a>
+  <h2>{{ evento().nome }}</h2>
+  <p>{{ evento().local }} · <a href="/Evento?id={{ evento().id }}">Editar evento</a></p>
+</div>
+
+@if (emitidos().length) {
+  <h3 class="nao-imprime" role="status">Venda confirmada</h3>
+  <ul class="emitidos">
+    @for (ingresso of emitidos(); track ingresso.codigo; let i = $index) {
+      <li><app-emitido [evento]="evento()" [ingresso]="ingresso" [ordem]="i" /></li>
+    }
+  </ul>
+  <div class="acoes nao-imprime">
+    <button type="button" class="btn btn-vinho" (click)="imprimir()">Imprimir ingressos</button>
+    <button type="button" class="btn btn-vinho" (click)="venderMais()">Vender mais lugares</button>
+  </div>
+} @else if (falhou()) {
+  <p role="alert">Não foi possível carregar o mapa. Recarregue a página.</p>
+} @else if (planta(); as mapa) {
+  <ul class="legenda">
+    <li>
+      <svg viewBox="-15 -15 30 30" aria-hidden="true"><circle class="livre" r="12" /></svg>
+      Livre
+    </li>
+    <li>
+      <svg viewBox="-15 -15 30 30" aria-hidden="true">
+        <rect class="vendido" x="-11" y="-11" width="22" height="22" rx="2" />
+        <path class="xis" d="M-5-5 5 5M5-5-5 5" />
+      </svg>
+      Vendido
+    </li>
+    <li>
+      <svg viewBox="-15 -15 30 30" aria-hidden="true">
+        <path class="escolhido" d="M0-15 15 0 0 15-15 0Z" />
+      </svg>
+      Escolhido
+    </li>
+  </ul>
+
+  <div class="rolagem" #rolagem>
+    <svg
+      class="planta"
+      role="group"
+      aria-label="Mapa de lugares. Use as setas para andar e Enter para escolher."
+      [attr.viewBox]="mapa.esquerda + ' ' + mapa.topo + ' ' + mapa.largura + ' ' + mapa.altura"
+      [style.min-width.px]="mapa.largura * 0.85"
+      [style.max-width.px]="mapa.largura * 1.3"
+      (pointerleave)="apontado.set(null)"
+    >
+      <path class="palco" [attr.d]="mapa.palco" />
+      <text class="nome-palco" x="0" [attr.y]="mapa.topo + 36">PALCO</text>
+
+      @for (linha of mapa.linhas; track linha.letra; let f = $index) {
+        @for (ponta of linha.pontas; track $index) {
+          <text class="letra" [attr.x]="ponta.x" [attr.y]="ponta.y + 5">{{ linha.letra }}</text>
+        }
+        @for (p of linha.poltronas; track p.chave; let i = $index) {
+          <g
+            class="poltrona"
+            role="button"
+            [id]="'lugar-' + p.chave"
+            [attr.transform]="'translate(' + p.x + ' ' + p.y + ')'"
+            [attr.tabindex]="atual() === p.chave ? 0 : -1"
+            [attr.aria-label]="descrever(p)"
+            [attr.aria-disabled]="p.vendido"
+            [attr.aria-pressed]="escolhidos().has(p.chave)"
+            (pointerenter)="apontar(p)"
+            (focus)="focar(p)"
+            (blur)="apontado.set(null)"
+            (click)="alternar(p)"
+            (keydown)="teclar($event, f, i)"
+          >
+            @if (p.vendido) {
+              <rect class="vendido" x="-11" y="-11" width="22" height="22" rx="2" />
+              <path class="xis" d="M-5-5 5 5M5-5-5 5" />
+            } @else if (escolhidos().has(p.chave)) {
+              <path class="escolhido" d="M0-15 15 0 0 15-15 0Z" />
+              <text class="numero claro" y="4">{{ p.numero }}</text>
+            } @else {
+              <circle class="livre" r="12" />
+              <text class="numero" y="4">{{ p.numero }}</text>
+            }
+          </g>
+        }
+      }
+
+      @if (dica(); as d) {
+        <g class="dica" aria-hidden="true" [attr.transform]="'translate(' + d.x + ' ' + d.y + ')'">
+          <rect x="-90" y="0" width="180" height="48" rx="6" />
+          <text y="20">{{ d.titulo }}</text>
+          <text class="detalhe" y="39">{{ d.detalhe }}</text>
+        </g>
+      }
+    </svg>
+  </div>
+
+  @if (aviso()) {
+    <p class="aviso" role="alert">{{ aviso() }}</p>
+  }
+
+  <p class="resumo" aria-live="polite">
+    @if (lista().length) {
+      <strong>{{ lista().length }} {{ lista().length === 1 ? 'lugar' : 'lugares' }}: {{ total() }}</strong>
+      <span>
+        @for (p of lista(); track p.chave; let ultimo = $last) {
+          {{ p.letra }}{{ p.numero }} ({{ preco(p) }}){{ ultimo ? '' : ', ' }}
+        }
+      </span>
+    } @else {
+      Toque em um ou mais lugares livres para escolher.
+    }
+  </p>
+
+  @if (lista().length) {
+    <form (submit)="confirmar($event)">
+      <label>
+        Buscar cliente
+        <input
+          class="form-control"
+          type="search"
+          autocomplete="off"
+          placeholder="Nome ou e-mail (2 letras ou mais)"
+          [value]="busca()"
+          (input)="buscar($any($event.target).value)"
+        />
+      </label>
+      <label>
+        Comprador
+        <select class="form-control" (change)="escolherCliente($any($event.target).value)">
+          <option value="" [selected]="!comprador()">
+            {{ clientes().length ? 'Escolha o cliente' : 'Nenhum cliente encontrado' }}
+          </option>
+          @for (c of clientes(); track c.id) {
+            <option [value]="c.id" [selected]="comprador()?.id === c.id">
+              {{ c.nome }}{{ c.email ? ' (' + c.email + ')' : '' }}
+            </option>
+          }
+        </select>
+      </label>
+
+      <button type="submit" class="btn btn-vinho" [disabled]="!comprador() || enviando()">
+        {{ enviando() ? 'Confirmando…' : 'Confirmar venda de ' + total() }}
+      </button>
+    </form>
+  }
+} @else {
+  <p>Carregando o mapa…</p>
+}
