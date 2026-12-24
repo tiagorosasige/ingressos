@@ -1,5 +1,4 @@
 using System.Collections.Concurrent;
-using System.Text.RegularExpressions;
 using MongoDB.Bson;
 using MongoDB.Driver;
 using VendaERP.Core;
@@ -13,6 +12,9 @@ namespace App.Models
         private static readonly FilterDefinitionBuilder<IngressoEvento> Onde = Builders<IngressoEvento>.Filter;
         private static readonly UpdateDefinitionBuilder<IngressoEvento> Grava = Builders<IngressoEvento>.Update;
 
+        private const int MaximoDeEventosNaLista = 200;
+        private const int MaximoDeClientesNaBusca = 20;
+
         // Bancos que já receberam o índice: este armazém nasce a cada requisição.
         private static readonly ConcurrentDictionary<string, bool> ComIndice = new();
 
@@ -24,7 +26,7 @@ namespace App.Models
             _eventos = db.CreateRepository<IngressoEvento>().Collection;
             _pessoas = db._repositoryPessoa.Collection;
             // A porta procura pelo código. Criar um índice que já existe não faz nada.
-            var banco = $"{string.Join(",", _eventos.Database.Client.Settings.Servers)}/{_eventos.CollectionNamespace.FullName}";
+            var banco = _eventos.CollectionNamespace.FullName;
             if (!ComIndice.ContainsKey(banco))
             {
                 _eventos.Indexes.CreateOne(new CreateIndexModel<IngressoEvento>(
@@ -33,7 +35,13 @@ namespace App.Models
             }
         }
 
-        public IReadOnlyList<IngressoEvento> Eventos() => _eventos.Find(Onde.Empty).ToList();
+        // A lista mostra os eventos mais recentes, sem os ingressos de cada um: eles só vêm quando o evento é aberto.
+        public IReadOnlyList<IngressoEvento> Eventos() =>
+            _eventos.Find(Onde.Empty)
+                .SortByDescending(e => e.Inicio)
+                .Limit(MaximoDeEventosNaLista)
+                .Project<IngressoEvento>(Builders<IngressoEvento>.Projection.Exclude(e => e.Ingressos))
+                .ToList();
 
         public IngressoEvento? Buscar(string id) =>
             ObjectId.TryParse(id, out _) ? _eventos.Find(e => e.Id == id).FirstOrDefault() : null;
@@ -73,10 +81,9 @@ namespace App.Models
 
         public IReadOnlyList<Comprador> Clientes(string busca)
         {
-            var texto = new BsonRegularExpression(Regex.Escape(busca), "i");
-            var pessoas = Builders<DtoPessoa>.Filter;
-            var filtro = pessoas.Eq(p => p.Cliente, true)
-                & pessoas.Or(pessoas.Regex(p => p.NomeFantasia, texto), pessoas.Regex(p => p.RazaoSocial, texto), pessoas.Regex(p => p.Email, texto));
+            // O BuscaTexto limita o tamanho do texto e trata os caracteres especiais.
+            var filtro = Builders<DtoPessoa>.Filter.Eq(p => p.Cliente, true)
+                & BuscaTexto.Filtro<DtoPessoa>(busca, p => p.NomeFantasia, p => p.RazaoSocial, p => p.Email);
             return Ler(filtro);
         }
 
@@ -89,7 +96,7 @@ namespace App.Models
         private IReadOnlyList<Comprador> Ler(FilterDefinition<DtoPessoa> filtro) =>
             _pessoas.Find(filtro)
                 .SortBy(p => p.NomeFantasia)
-                .Limit(20)
+                .Limit(MaximoDeClientesNaBusca)
                 .Project(p => new { p.Id, p.NomeFantasia, p.RazaoSocial, p.Email })
                 .ToList()
                 .Select(p => new Comprador(p.Id, string.IsNullOrWhiteSpace(p.NomeFantasia) ? p.RazaoSocial ?? "" : p.NomeFantasia, p.Email))
