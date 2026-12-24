@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Text.RegularExpressions;
 using MongoDB.Bson;
 using MongoDB.Driver;
@@ -12,6 +13,9 @@ namespace App.Models
         private static readonly FilterDefinitionBuilder<IngressoEvento> Onde = Builders<IngressoEvento>.Filter;
         private static readonly UpdateDefinitionBuilder<IngressoEvento> Grava = Builders<IngressoEvento>.Update;
 
+        // Bancos que já receberam o índice: este armazém nasce a cada requisição.
+        private static readonly ConcurrentDictionary<string, bool> ComIndice = new();
+
         private readonly IMongoCollection<IngressoEvento> _eventos;
         private readonly IMongoCollection<DtoPessoa> _pessoas;
 
@@ -20,8 +24,13 @@ namespace App.Models
             _eventos = db.CreateRepository<IngressoEvento>().Collection;
             _pessoas = db._repositoryPessoa.Collection;
             // A porta procura pelo código. Criar um índice que já existe não faz nada.
-            _eventos.Indexes.CreateOne(new CreateIndexModel<IngressoEvento>(
-                Builders<IngressoEvento>.IndexKeys.Ascending("Ingressos.Codigo")));
+            var banco = $"{string.Join(",", _eventos.Database.Client.Settings.Servers)}/{_eventos.CollectionNamespace.FullName}";
+            if (!ComIndice.ContainsKey(banco))
+            {
+                _eventos.Indexes.CreateOne(new CreateIndexModel<IngressoEvento>(
+                    Builders<IngressoEvento>.IndexKeys.Ascending("Ingressos.Codigo")));
+                ComIndice[banco] = true;
+            }
         }
 
         public IReadOnlyList<IngressoEvento> Eventos() => _eventos.Find(Onde.Empty).ToList();

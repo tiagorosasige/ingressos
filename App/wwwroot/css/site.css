@@ -1,3 +1,5 @@
+/* CSS do app. Carrega por último, então vale sobre o Bootstrap e sobre o layout. */
+
 html {
   font-size: 14px;
 }
@@ -18,8 +20,7 @@ body {
 }
 
 /* Identidade de bilheteria: papel, vinho e mostarda, sem degradê.
-   Os seletores são mais específicos para vencer o Bootstrap e o style.css,
-   que carregam depois deste arquivo. */
+   Os seletores são mais específicos para vencer o Bootstrap e o layout.css. */
 @font-face {
   font-family: Inter;
   font-weight: 400;
@@ -42,18 +43,29 @@ body {
 }
 
 html body {
+  --bs-body-font-size: 1rem;
   background: #f4ecdd;
   color: #2b1d1a;
   font-family: Inter, sans-serif;
 }
 
+/* O topo fica abaixo da resposta da porta, que cobre a tela toda. */
 header.topo {
-  background: #f4ecdd !important;
+  position: relative;
+  z-index: 10;
+  height: 50px;
+  background: #f4ecdd;
   border-bottom: 1px dashed #cdb98f;
   margin-bottom: 1.5rem;
 }
 
 body .btn-vinho {
+  --bs-btn-active-color: #fffaf0;
+  --bs-btn-active-bg: #561627;
+  --bs-btn-active-border-color: #561627;
+  --bs-btn-disabled-color: #fffaf0;
+  --bs-btn-disabled-bg: #6e1e32;
+  --bs-btn-disabled-border-color: #6e1e32;
   background: #6e1e32;
   border-color: #6e1e32;
   color: #fffaf0;
@@ -72,26 +84,39 @@ body .btn-vinho:focus-visible {
   outline-offset: 2px;
 }
 
-body .sidebar {
-  background: #3d101c;
+body .menu-bilheteria {
+  --bs-offcanvas-width: 250px;
+  --bs-offcanvas-bg: #3d101c;
+  --bs-offcanvas-color: #fff;
 }
 
-body .sidebar .logo,
-body .sidebar ul.menu-elements {
-  border-color: #d69a1e;
+body .menu-bilheteria .offcanvas-header {
+  border-bottom: 1px solid #d69a1e;
 }
 
-body .sidebar .dismiss {
-  background: #6e1e32;
+body .menu-bilheteria .menu-elements {
+  border-bottom: 1px solid #d69a1e;
 }
 
-body .sidebar ul li a:hover,
-body .sidebar ul li a:focus {
+body .menu-bilheteria .menu-elements a {
+  border-left: 0;
+  color: #fff;
+  font-size: 1rem;
+}
+
+body .menu-bilheteria .menu-elements a:hover,
+body .menu-bilheteria .menu-elements a:focus,
+body .menu-bilheteria .menu-elements a.ativo {
   background: #6e1e32;
   color: #f2c14e;
 }
 
-body .content > .container-fluid {
+body .app-corpo {
+  min-height: 0;
+}
+
+body .app-tela {
+  max-width: none;
   padding-left: clamp(1rem, 3vw, 3rem);
   padding-right: clamp(1rem, 3vw, 3rem);
 }
@@ -99,7 +124,7 @@ body .content > .container-fluid {
 /* Na impressão saem só os ingressos. */
 @media print {
   header.topo,
-  body .sidebar,
+  body .menu-bilheteria,
   .nao-imprime {
     display: none !important;
   }
@@ -110,5 +135,9 @@ body .content > .container-fluid {
     min-width: 0 !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
+  }
+
+  body .app-corpo {
+    display: block;
   }
 }

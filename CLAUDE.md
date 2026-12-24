@@ -2,15 +2,15 @@
 
 App para quem organiza eventos: vender o ingresso, gerar o QR Code e conferir a entrada na porta.
 
-- `App/`: modelo de telas do Venda ERP (.NET 6, MongoDB).
+- `App/`: modelo de telas do Venda ERP (.NET 8, MongoDB).
 - `front/`: Angular.
 
 ## Limites
 
 - Trabalhe só nesta pasta (`ingressos`).
-- Não altere nada em `App/VendaERP.Core/`.
-- Em `App/Program.cs`, não altere as linhas de `DBSettings` e `DBAccess`.
-- Não abra o `appsettings.json`, nem a cópia dele em `App/bin/`. Buscas também devem deixá-lo de fora.
+- Não altere nada em `App/VendaERP.Core/` (inclui `Security/`) nem o arquivo `App/GlobalData.cs`.
+- Em `App/Program.cs`, não altere as linhas de `DBSettings`, `ConexoesPorLicenca`, `DBAccess` e `LicencaMiddleware`.
+- Não abra o `appsettings.Local.json`. Buscas também devem deixá-lo de fora.
 
 ## Execução
 

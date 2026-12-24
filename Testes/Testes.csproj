@@ -3,7 +3,7 @@
   <!-- Sem pacotes e sem banco: as regras da bilheteria rodam sobre o armazém em memória. -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net6.0</TargetFramework>
+    <TargetFramework>net8.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
@@ -19,7 +19,7 @@
   <!-- Só os atributos das entidades. A DLL sai do build do App; nada é baixado. -->
   <ItemGroup>
     <Reference Include="MongoDB.Bson">
-      <HintPath>..\App\bin\$(Configuration)\net6.0\MongoDB.Bson.dll</HintPath>
+      <HintPath>..\App\bin\$(Configuration)\net8.0\MongoDB.Bson.dll</HintPath>
     </Reference>
   </ItemGroup>
 
